@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<title>Productos</title>
+
+<style>
+body{
+    background:#050816;
+    color:white;
+    font-family:Segoe UI;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    color:#00ffff;
+}
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+    background:#0f172a;
+    box-shadow:0 0 25px #00ffff;
+}
+
+th{
+    background:#06b6d4;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #1e293b;
+}
+
+tr:hover{
+    background:#1e293b;
+}
+
+.btn{
+    display:block;
+    width:180px;
+    margin:20px auto;
+    text-align:center;
+    padding:12px;
+    text-decoration:none;
+    background:#06b6d4;
+    color:white;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📦 Productos Registrados</h1>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Precio</th>
+    <th>Stock</th>
+</tr>
+
+{% for p in productos %}
+<tr>
+    <td>{{ p[0] }}</td>
+    <td>{{ p[1] }}</td>
+    <td>${{ p[2] }}</td>
+    <td>{{ p[3] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/" class="btn">
+Volver
+</a>
+
+</body>
+</html>
